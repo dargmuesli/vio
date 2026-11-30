@@ -45,7 +45,11 @@ if (sharedSentryConfig.dsn) {
       ? runtimeConfig.public.sentry.replays.session.sampleRate
       : undefined,
     tracePropagationTargets: getTracePropagationTargets({
-      baseUrl: runtimeConfig.public.i18n.baseUrl,
+      // consumers see the i18n module's wider type, which also allows a resolver function
+      baseUrl:
+        typeof runtimeConfig.public.i18n.baseUrl === 'string'
+          ? runtimeConfig.public.i18n.baseUrl
+          : undefined,
       services: runtimeConfig.public.vio.services,
     }),
   })
