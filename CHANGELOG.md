@@ -1,3 +1,9 @@
+## [23.1.11](https://github.com/dargmuesli/vio/compare/23.1.10...23.1.11) (2026-11-30)
+
+### Bug Fixes
+
+* **sentry:** narrow i18n base url for consumers ([#498](https://github.com/dargmuesli/vio/issues/498)) ([ff46404](https://github.com/dargmuesli/vio/commit/ff46404f0ef6eb2d487cd24ce0aaf0a3b68b7904))
+
 ## [23.1.10](https://github.com/dargmuesli/vio/compare/23.1.9...23.1.10) (2026-11-24)
 
 ### Bug Fixes
