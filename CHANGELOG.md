@@ -1,3 +1,9 @@
+## [23.1.12](https://github.com/dargmuesli/vio/compare/23.1.11...23.1.12) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([f35e71f](https://github.com/dargmuesli/vio/commit/f35e71fd0f0f2de356c79ded1879ff7f3c68156b))
+
 ## [23.1.11](https://github.com/dargmuesli/vio/compare/23.1.10...23.1.11) (2026-11-30)
 
 ### Bug Fixes
