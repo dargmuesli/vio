@@ -232,6 +232,7 @@ export default defineNuxtConfig(
         //     noErrorTruncation: true,
         //   },
         // },
+        typeCheck: 'dev', // shows type errors in the development error badge, while ci type checks through `lint:ts`
       },
       vite: {
         plugins: [tailwindcss()],
