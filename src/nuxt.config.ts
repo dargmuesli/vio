@@ -12,13 +12,13 @@ import {
   NUXT_PUBLIC_SENTRY_RELEASE,
   SITE_URL,
   VIO_NUXT_BASE_CONFIG,
-} from './node/static'
+} from './node/static/index.ts'
 import {
   GTAG_COOKIE_ID,
   TIMEZONE_COOKIE_NAME,
   VIO_GET_CSP,
   VIO_SITE_NAME,
-} from './shared/utils/constants'
+} from './shared/utils/constants.ts'
 
 const { resolve } = createResolver(import.meta.url)
 // mirrors the suffix `mkcert.sh` and the node and static test servers use for the local certificates
@@ -66,25 +66,17 @@ export default defineNuxtConfig(
         },
       },
       experimental: {
-        defaults: {
-          navigateTo: {
-            noopener: true,
-          },
-        },
         early404: true,
-        extractSerializablePageMeta: true,
-        inlineErrorRendering: true,
         inlineRouteRules: true,
-        navigateToEarlyReturn: true,
+        nitroAutoImports: true, // extending projects still use server utilities without importing them // TODO: remove once on Nitro v3, where they import them from `nuxt/server` (https://nuxt.com/docs/getting-started/upgrade#server-auto-imports-are-now-opt-in)
         prefetchPreloadTags: true,
         prerenderErrorPages: true,
-        routeTypedFetch: true,
         staticRoutes: true,
         strictRouteTypes: true,
-        typedPages: true,
         typescriptPlugin: true,
-        viteEnvironmentApi: true,
-        watcher: 'builder',
+      },
+      future: {
+        compatibilityVersion: 5,
       },
       hooks: {
         // consumers' generated tsconfigs exclude `node_modules`, so this layer's type augmentations need explicit references
@@ -161,14 +153,6 @@ export default defineNuxtConfig(
       ],
       nitro: {
         compressPublicAssets: true,
-        experimental: {
-          asyncContext: true,
-        },
-      },
-      router: {
-        options: {
-          sensitive: true,
-        },
       },
       routeRules: {
         '/**': {
