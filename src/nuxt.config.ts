@@ -67,9 +67,12 @@ export default defineNuxtConfig(
       },
       experimental: {
         early404: true,
+        inlineRouteRules: true,
         prefetchPreloadTags: true,
         prerenderErrorPages: true,
+        staticRoutes: true,
         strictRouteTypes: true,
+        typescriptPlugin: true,
       },
       future: {
         compatibilityVersion: 5,
@@ -213,6 +216,7 @@ export default defineNuxtConfig(
           },
         },
       },
+      tracingChannel: true,
       typescript: {
         appTsConfig: {
           vueCompilerOptions: {

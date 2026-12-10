@@ -8,6 +8,18 @@
 
 * **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
 
+## [23.1.12](https://github.com/dargmuesli/vio/compare/23.1.11...23.1.12) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([f35e71f](https://github.com/dargmuesli/vio/commit/f35e71fd0f0f2de356c79ded1879ff7f3c68156b))
+
+## [23.1.11](https://github.com/dargmuesli/vio/compare/23.1.10...23.1.11) (2026-11-30)
+
+### Bug Fixes
+
+* **sentry:** narrow i18n base url for consumers ([#498](https://github.com/dargmuesli/vio/issues/498)) ([ff46404](https://github.com/dargmuesli/vio/commit/ff46404f0ef6eb2d487cd24ce0aaf0a3b68b7904))
+
 ## [23.1.10](https://github.com/dargmuesli/vio/compare/23.1.9...23.1.10) (2026-11-24)
 
 ### Bug Fixes
