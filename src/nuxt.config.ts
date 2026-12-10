@@ -66,13 +66,24 @@ export default defineNuxtConfig(
         },
       },
       experimental: {
+        defaults: {
+          navigateTo: {
+            noopener: true,
+          },
+        },
         early404: true,
+        extractSerializablePageMeta: true,
         inlineErrorRendering: true,
+        inlineRouteRules: true,
+        navigateToEarlyReturn: true,
         prefetchPreloadTags: true,
         prerenderErrorPages: true,
         routeTypedFetch: true,
+        staticRoutes: true,
         strictRouteTypes: true,
         typedPages: true,
+        typescriptPlugin: true,
+        viteEnvironmentApi: true,
         watcher: 'builder',
       },
       hooks: {
@@ -217,6 +228,7 @@ export default defineNuxtConfig(
           },
         },
       },
+      tracingChannel: true,
       typescript: {
         appTsConfig: {
           vueCompilerOptions: {
