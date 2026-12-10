@@ -1,3 +1,13 @@
+## [24.0.0-beta.3](https://github.com/dargmuesli/vio/compare/24.0.0-beta.2...24.0.0-beta.3) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** build with nitro v3 (#506)
+
+### Features
+
+* **deps:** build with nitro v3 ([#506](https://github.com/dargmuesli/vio/issues/506)) ([9359120](https://github.com/dargmuesli/vio/commit/9359120e160b2687c146fcf0b842e9944a8a319b))
+
 ## [24.0.0-beta.2](https://github.com/dargmuesli/vio/compare/24.0.0-beta.1...24.0.0-beta.2) (2026-12-10)
 
 ### Features
