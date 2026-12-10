@@ -11,3 +11,12 @@ declare module '@nuxt/schema' {
     $timeZone?: string
   }
 }
+
+// the app types its request event as h3's, whose context does not extend Nuxt's
+declare module 'h3' {
+  interface H3EventContext {
+    $timeZone?: string
+  }
+}
+
+export {}
