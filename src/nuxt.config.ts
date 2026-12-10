@@ -68,6 +68,7 @@ export default defineNuxtConfig(
       experimental: {
         early404: true,
         inlineRouteRules: true,
+        nitroAutoImports: true, // extending projects still use server utilities without importing them // TODO: remove once on Nitro v3, where they import them from `nuxt/server` (https://nuxt.com/docs/getting-started/upgrade#server-auto-imports-are-now-opt-in)
         prefetchPreloadTags: true,
         prerenderErrorPages: true,
         staticRoutes: true,
