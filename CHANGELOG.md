@@ -1,3 +1,9 @@
+## [23.2.1](https://github.com/dargmuesli/vio/compare/23.2.0...23.2.1) (2026-12-13)
+
+### Bug Fixes
+
+* **sentry:** pin every data collection category ([#509](https://github.com/dargmuesli/vio/issues/509)) ([c279460](https://github.com/dargmuesli/vio/commit/c27946082fdb6fd11dbcba53fc7db7965d4602da))
+
 ## [23.2.0](https://github.com/dargmuesli/vio/compare/23.1.12...23.2.0) (2026-12-10)
 
 ### Features
