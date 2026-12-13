@@ -1,3 +1,9 @@
+## [24.0.0-beta.4](https://github.com/dargmuesli/vio/compare/24.0.0-beta.3...24.0.0-beta.4) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** drop the fixed nitro v3 workarounds ([#507](https://github.com/dargmuesli/vio/issues/507)) ([7fb2710](https://github.com/dargmuesli/vio/commit/7fb2710ea367097406052b7b420cbdeba6363cc9))
+
 ## [24.0.0-beta.3](https://github.com/dargmuesli/vio/compare/24.0.0-beta.2...24.0.0-beta.3) (2026-12-10)
 
 ### ⚠ BREAKING CHANGES
