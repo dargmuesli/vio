@@ -1,3 +1,9 @@
+## [24.0.0-beta.5](https://github.com/dargmuesli/vio/compare/24.0.0-beta.4...24.0.0-beta.5) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** patch nuxt-security's prerender plugin order ([#508](https://github.com/dargmuesli/vio/issues/508)) ([a4b1615](https://github.com/dargmuesli/vio/commit/a4b16156b9dfd9d68ec334046a89c2e0b14338e9))
+
 ## [24.0.0-beta.4](https://github.com/dargmuesli/vio/compare/24.0.0-beta.3...24.0.0-beta.4) (2026-12-13)
 
 ### Bug Fixes
