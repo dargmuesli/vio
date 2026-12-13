@@ -1,6 +1,8 @@
-import { createTransport, type Transporter } from 'nodemailer'
+import { definePlugin } from 'nitro'
+import { createTransport } from 'nodemailer'
+import { useRuntimeConfig, type RequestEvent } from 'nuxt/server'
 
-export default defineNitroPlugin((nitroApp) => {
+export default definePlugin((nitroApp) => {
   const runtimeConfig = useRuntimeConfig()
 
   if (!runtimeConfig.vio.email.nodemailer.transport) {
@@ -15,25 +17,15 @@ export default defineNitroPlugin((nitroApp) => {
   )
 
   nitroApp.hooks.hook('request', (event) => {
-    event.context.$email = {
+    // the hook types its event as `HTTPEvent`, which lacks `context`, though the event it passes is a full one
+    ;(event as RequestEvent).context.$email = {
       nodemailer: {
         transporter,
       },
     }
   })
 
-  nitroApp.hooks.hookOnce('close', () => {
+  nitroApp.hooks.hook('close', () => {
     transporter.close()
   })
 })
-
-// h3 handlers and `useEvent()` still see h3's context
-declare module 'h3' {
-  interface H3EventContext {
-    $email?: {
-      nodemailer: {
-        transporter: Transporter
-      }
-    }
-  }
-}

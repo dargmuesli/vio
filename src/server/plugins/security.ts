@@ -1,5 +1,9 @@
 import { defu } from 'defu'
+import { definePlugin } from 'nitro'
 import type { ModuleOptions } from 'nuxt-security'
+
+import { VIO_GET_CSP } from '../../shared/utils/constants'
+import { useSiteUrl } from '../utils/site'
 
 // remove invalid `'none'`s and duplicates
 export const cleanupCsp = (
@@ -26,8 +30,14 @@ export const cleanupCsp = (
   return nuxtSecurityConfiguration
 }
 
-export default defineNitroPlugin((nitroApp) => {
-  nitroApp.hooks.hook('nuxt-security:routeRules', async (routeRules) => {
+export default definePlugin((nitroApp) => {
+  // TODO: remove once nuxt-security types its hooks for Nitro v3 (https://github.com/Baroshem/nuxt-security/issues/782)
+  ;(
+    nitroApp.hooks as unknown as {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      hook: (name: string, handler: (routeRules: any) => Promise<void>) => void
+    }
+  ).hook('nuxt-security:routeRules', async (routeRules) => {
     const { siteUrlTyped: siteUrl } = useSiteUrl()
 
     routeRules['/**'] = cleanupCsp(

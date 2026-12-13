@@ -1,3 +1,48 @@
+## [24.0.0-beta.5](https://github.com/dargmuesli/vio/compare/24.0.0-beta.4...24.0.0-beta.5) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** patch nuxt-security's prerender plugin order ([#508](https://github.com/dargmuesli/vio/issues/508)) ([a4b1615](https://github.com/dargmuesli/vio/commit/a4b16156b9dfd9d68ec334046a89c2e0b14338e9))
+
+## [24.0.0-beta.4](https://github.com/dargmuesli/vio/compare/24.0.0-beta.3...24.0.0-beta.4) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** drop the fixed nitro v3 workarounds ([#507](https://github.com/dargmuesli/vio/issues/507)) ([7fb2710](https://github.com/dargmuesli/vio/commit/7fb2710ea367097406052b7b420cbdeba6363cc9))
+
+## [24.0.0-beta.3](https://github.com/dargmuesli/vio/compare/24.0.0-beta.2...24.0.0-beta.3) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** build with nitro v3 (#506)
+
+### Features
+
+* **deps:** build with nitro v3 ([#506](https://github.com/dargmuesli/vio/issues/506)) ([9359120](https://github.com/dargmuesli/vio/commit/9359120e160b2687c146fcf0b842e9944a8a319b))
+
+## [24.0.0-beta.2](https://github.com/dargmuesli/vio/compare/24.0.0-beta.1...24.0.0-beta.2) (2026-12-10)
+
+### Features
+
+* **nuxt:** adopt nuxt 4.7 opt-ins ([#503](https://github.com/dargmuesli/vio/issues/503)) ([7662029](https://github.com/dargmuesli/vio/commit/76620295dbb01dfe36e9ee7bc417be38ebca7455))
+* **nuxt:** match routes case-sensitively and type-check in development ([#504](https://github.com/dargmuesli/vio/issues/504)) ([98d7a6d](https://github.com/dargmuesli/vio/commit/98d7a6d7af82d62b85d1008e4f6d21eee3e94a81))
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([f35e71f](https://github.com/dargmuesli/vio/commit/f35e71fd0f0f2de356c79ded1879ff7f3c68156b))
+* **nuxt:** keep server auto-imports for extending projects ([#505](https://github.com/dargmuesli/vio/issues/505)) ([f7ec6a8](https://github.com/dargmuesli/vio/commit/f7ec6a84dfb93e39f87a6ea15f6e22a40cd87d4f))
+* **sentry:** narrow i18n base url for consumers ([#498](https://github.com/dargmuesli/vio/issues/498)) ([ff46404](https://github.com/dargmuesli/vio/commit/ff46404f0ef6eb2d487cd24ce0aaf0a3b68b7904))
+
+## [24.0.0-beta.1](https://github.com/dargmuesli/vio/compare/23.1.10...24.0.0-beta.1) (2026-11-26)
+
+### ⚠ BREAKING CHANGES
+
+* **nuxt:** enable nuxt 5 compatibility (#468)
+
+### Features
+
+* **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
+
 ## [23.2.0](https://github.com/dargmuesli/vio/compare/23.1.12...23.2.0) (2026-12-10)
 
 ### Features
