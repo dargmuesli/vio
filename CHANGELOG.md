@@ -37,6 +37,13 @@
 
 * **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
 
+## [23.2.0](https://github.com/dargmuesli/vio/compare/23.1.12...23.2.0) (2026-12-10)
+
+### Features
+
+* **nuxt:** adopt nuxt 4.7 opt-ins ([#503](https://github.com/dargmuesli/vio/issues/503)) ([7662029](https://github.com/dargmuesli/vio/commit/76620295dbb01dfe36e9ee7bc417be38ebca7455))
+* **nuxt:** match routes case-sensitively and type-check in development ([#504](https://github.com/dargmuesli/vio/issues/504)) ([98d7a6d](https://github.com/dargmuesli/vio/commit/98d7a6d7af82d62b85d1008e4f6d21eee3e94a81))
+
 ## [23.1.12](https://github.com/dargmuesli/vio/compare/23.1.11...23.1.12) (2026-12-07)
 
 ### Bug Fixes
