@@ -1,3 +1,9 @@
+## [23.2.3](https://github.com/dargmuesli/vio/compare/23.2.2...23.2.3) (2026-12-16)
+
+### Bug Fixes
+
+* **docker:** resolve dockerfile lint findings ([#510](https://github.com/dargmuesli/vio/issues/510)) ([a51a525](https://github.com/dargmuesli/vio/commit/a51a52592d727be09c3cb9c59f6655d4447d1624))
+
 ## [23.2.2](https://github.com/dargmuesli/vio/compare/23.2.1...23.2.2) (2026-12-15)
 
 ### Bug Fixes
