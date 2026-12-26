@@ -3,16 +3,18 @@
 #############
 # Create base image.
 
-FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS base-image
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base-image
 
 # The `CI` environment variable must be set for pnpm to run in headless mode
 ENV CI=true
 
 WORKDIR /srv/app/
 
+# renovate: datasource=repology depName=alpine_edge/mkcert
+ARG MKCERT_VERSION="1.4.4-r31"
 RUN --mount=type=cache,id=apk-cache,target=/var/cache/apk \
     apk add --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing \
-      mkcert \
+      mkcert="${MKCERT_VERSION}" \
     && npm i -g pnpm
 
 
@@ -35,6 +37,7 @@ VOLUME /srv/.pnpm-store
 VOLUME /srv/app
 VOLUME /srv/app/node_modules
 
+# hadolint ignore=DL3066
 USER node
 
 ENTRYPOINT ["/srv/app/docker-entrypoint.sh"]
@@ -122,7 +125,7 @@ RUN pnpm -r run lint
 ########################
 # Nuxt: test (e2e, base-image)
 
-FROM mcr.microsoft.com/playwright:v1.65.2 AS test-e2e-base-image
+FROM mcr.microsoft.com/playwright:v1.66.1 AS test-e2e-base-image
 
 # The `CI` environment variable must be set for pnpm to run in headless mode
 ENV CI=true
@@ -130,8 +133,11 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 
 WORKDIR /srv/app/
 
+# renovate: datasource=deb distro=ubuntu depName=mkcert suite=resolute
+ENV MKCERT_VERSION="1.4.4-1ubuntu2"
 RUN npm i -g pnpm \
-  && apt update && apt install mkcert
+  && apt-get update && apt-get install --no-install-recommends -y mkcert="${MKCERT_VERSION}" \
+  && rm -rf /var/lib/apt/lists/*
 
 
 ########################

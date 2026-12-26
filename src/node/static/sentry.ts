@@ -30,11 +30,11 @@ const SENTRY_DATA_COLLECTION_GDPR_DENY = [
 // categories v11 switched on to their previous, restrictive values and applies the GDPR denylist
 // above to headers, cookies, and query params. Extending projects can relax or tighten any category
 // through `runtimeConfig.public.sentry.dataCollection`, which is merged over this floor.
-const SENTRY_DATA_COLLECTION_FLOOR: NonNullable<
-  Parameters<typeof Sentry.init>[0]['dataCollection']
-> = {
+// Every category is pinned: `satisfies` makes an SDK update that adds a category fail the build.
+const SENTRY_DATA_COLLECTION_FLOOR = {
   cookies: { deny: SENTRY_DATA_COLLECTION_GDPR_DENY },
   databaseQueryData: false,
+  frameContextLines: 5,
   genAI: {
     inputs: false,
     outputs: false,
@@ -48,10 +48,15 @@ const SENTRY_DATA_COLLECTION_FLOOR: NonNullable<
     request: { deny: SENTRY_DATA_COLLECTION_GDPR_DENY },
     response: { deny: SENTRY_DATA_COLLECTION_GDPR_DENY },
   },
+  mcp: {
+    inputs: false,
+    outputs: false,
+  },
   queues: false,
+  stackFrameVariables: true,
   userInfo: false,
   urlQueryParams: { deny: SENTRY_DATA_COLLECTION_GDPR_DENY },
-}
+} satisfies Sentry.ExhaustiveDataCollection
 
 export const getSharedSentryConfig = ({
   dataCollection,
@@ -82,6 +87,10 @@ export const getSharedSentryConfig = ({
     graphQL: {
       ...SENTRY_DATA_COLLECTION_FLOOR.graphQL,
       ...dataCollection?.graphQL,
+    },
+    mcp: {
+      ...SENTRY_DATA_COLLECTION_FLOOR.mcp,
+      ...dataCollection?.mcp,
     },
   },
   dsn:
