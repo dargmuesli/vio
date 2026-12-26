@@ -1,3 +1,11 @@
+## [24.0.0-beta.6](https://github.com/dargmuesli/vio/compare/24.0.0-beta.5...24.0.0-beta.6) (2026-12-26)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([6fd1b78](https://github.com/dargmuesli/vio/commit/6fd1b7894db7650a01625d36f05da5d8a7c4a644))
+* **docker:** resolve dockerfile lint findings ([#510](https://github.com/dargmuesli/vio/issues/510)) ([a51a525](https://github.com/dargmuesli/vio/commit/a51a52592d727be09c3cb9c59f6655d4447d1624))
+* **sentry:** pin every data collection category ([#509](https://github.com/dargmuesli/vio/issues/509)) ([c279460](https://github.com/dargmuesli/vio/commit/c27946082fdb6fd11dbcba53fc7db7965d4602da))
+
 ## [24.0.0-beta.5](https://github.com/dargmuesli/vio/compare/24.0.0-beta.4...24.0.0-beta.5) (2026-12-13)
 
 ### Bug Fixes
