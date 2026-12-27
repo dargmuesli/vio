@@ -51,6 +51,24 @@
 
 * **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
 
+## [23.2.3](https://github.com/dargmuesli/vio/compare/23.2.2...23.2.3) (2026-12-16)
+
+### Bug Fixes
+
+* **docker:** resolve dockerfile lint findings ([#510](https://github.com/dargmuesli/vio/issues/510)) ([a51a525](https://github.com/dargmuesli/vio/commit/a51a52592d727be09c3cb9c59f6655d4447d1624))
+
+## [23.2.2](https://github.com/dargmuesli/vio/compare/23.2.1...23.2.2) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([6fd1b78](https://github.com/dargmuesli/vio/commit/6fd1b7894db7650a01625d36f05da5d8a7c4a644))
+
+## [23.2.1](https://github.com/dargmuesli/vio/compare/23.2.0...23.2.1) (2026-12-13)
+
+### Bug Fixes
+
+* **sentry:** pin every data collection category ([#509](https://github.com/dargmuesli/vio/issues/509)) ([c279460](https://github.com/dargmuesli/vio/commit/c27946082fdb6fd11dbcba53fc7db7965d4602da))
+
 ## [23.2.0](https://github.com/dargmuesli/vio/compare/23.1.12...23.2.0) (2026-12-10)
 
 ### Features
