@@ -1,3 +1,9 @@
+## [23.2.4](https://github.com/dargmuesli/vio/compare/23.2.3...23.2.4) (2026-12-27)
+
+### Bug Fixes
+
+* **nuxt:** resolve modules from the layer ([#511](https://github.com/dargmuesli/vio/issues/511)) ([c429f38](https://github.com/dargmuesli/vio/commit/c429f388832ce16739c66681b1fc32921c957107))
+
 ## [23.2.3](https://github.com/dargmuesli/vio/compare/23.2.2...23.2.3) (2026-12-16)
 
 ### Bug Fixes
