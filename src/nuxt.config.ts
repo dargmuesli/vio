@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import tailwindcss from '@tailwindcss/vite'
 import { defu } from 'defu'
 import { createResolver } from 'nuxt/kit'
@@ -22,6 +24,8 @@ import {
 } from './shared/utils/constants.ts'
 
 const { resolve } = createResolver(import.meta.url)
+// Nuxt resolves a layer's bare module names from the project's and its own directories before the layer's, so a consumer whose package manager hoists another version of a module would install that one instead of this layer's dependency
+const resolveModule = (name: string) => fileURLToPath(import.meta.resolve(name))
 // mirrors the suffix `mkcert.sh` and the node and static test servers use for the local certificates
 const CERTIFICATE_SUFFIX = process.env.CI ? '-ci' : '-dev'
 // `nuxt dev` serves local HTTPS for direct browser access, as in local development and the
@@ -90,19 +94,21 @@ export default defineNuxtConfig(
         },
       },
       modules: [
-        '@dargmuesli/nuxt-cookie-control',
-        '@nuxt/devtools',
-        '@nuxt/eslint',
-        '@nuxt/image',
-        '@nuxtjs/color-mode',
-        '@nuxtjs/html-validator',
-        '@nuxtjs/i18n',
-        '@nuxtjs/seo',
-        '@nuxtjs/turnstile',
-        '@pinia/nuxt',
-        '@sentry/nuxt/module',
-        'nuxt-gtag',
-        'shadcn-nuxt',
+        ...[
+          '@dargmuesli/nuxt-cookie-control',
+          '@nuxt/devtools',
+          '@nuxt/eslint',
+          '@nuxt/image',
+          '@nuxtjs/color-mode',
+          '@nuxtjs/html-validator',
+          '@nuxtjs/i18n',
+          '@nuxtjs/seo',
+          '@nuxtjs/turnstile',
+          '@pinia/nuxt',
+          '@sentry/nuxt/module',
+          'nuxt-gtag',
+          'shadcn-nuxt',
+        ].map(resolveModule),
         (_options, nuxt) => {
           if (nuxt.options.nitro.static) {
             nuxt.options.features.inlineStyles = false
@@ -149,7 +155,7 @@ export default defineNuxtConfig(
             }
           }
         },
-        'nuxt-security',
+        resolveModule('nuxt-security'),
       ],
       nitro: {
         compressPublicAssets: true,

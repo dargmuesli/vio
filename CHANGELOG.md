@@ -51,6 +51,12 @@
 
 * **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
 
+## [23.2.4](https://github.com/dargmuesli/vio/compare/23.2.3...23.2.4) (2026-12-27)
+
+### Bug Fixes
+
+* **nuxt:** resolve modules from the layer ([#511](https://github.com/dargmuesli/vio/issues/511)) ([c429f38](https://github.com/dargmuesli/vio/commit/c429f388832ce16739c66681b1fc32921c957107))
+
 ## [23.2.3](https://github.com/dargmuesli/vio/compare/23.2.2...23.2.3) (2026-12-16)
 
 ### Bug Fixes
