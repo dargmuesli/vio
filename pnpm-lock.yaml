@@ -303,8 +303,8 @@ importers:
         specifier: 6.3.1
         version: 6.3.1
       nodemailer:
-        specifier: 11.1.0
-        version: 11.1.0
+        specifier: 11.2.0
+        version: 11.2.0
       nuxt-gtag:
         specifier: 5.1.0
         version: 5.1.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.6.0)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.4(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))
@@ -312,8 +312,8 @@ importers:
         specifier: 2.7.0
         version: 2.7.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.6.0)(rollup@4.71.1)(supports-color@10.2.2)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.4(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))
       reka-ui:
-        specifier: 2.12.0
-        version: 2.12.0(vue@3.5.48(typescript@6.0.3))
+        specifier: 2.13.0
+        version: 2.13.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.6.0)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.4(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12)))))(@nuxt/schema@4.7.1)(vue@3.5.48(typescript@6.0.3))
       shadcn-nuxt:
         specifier: 2.9.0
         version: 2.9.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(magicast@0.5.5)
@@ -6541,8 +6541,8 @@ packages:
     resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
     engines: {node: '>=18'}
 
-  nodemailer@11.1.0:
-    resolution: {integrity: sha512-Bg69Z1Pb+k6fYoeoyJsNLmRWflW+sINpDq8+Ad5QDyEOT32qk/NpH6elDIqkrcEe7PHLrlRN+RJZp6z0nDFN0w==}
+  nodemailer@11.2.0:
+    resolution: {integrity: sha512-JZ4P/tTPelOob20ST41L/4VxkE8PST2lAgTSPsWds0mzy0tT/k3gT7tQiAYrhT72YHIY5wgx4qGGNM/pQgT6Tg==}
     engines: {node: '>=20.0.0'}
 
   nopt@8.1.0:
@@ -7272,10 +7272,17 @@ packages:
     peerDependencies:
       vue: '>= 3.4.0'
 
-  reka-ui@2.12.0:
-    resolution: {integrity: sha512-MRH1Pn913Ddh/3z9AklI5AykWAkeCCkNcBBDRomCF6jW4liVlXUWwXLFYi8IgXWt7OAPO1wmOBMEvuO2Rgp9cw==}
+  reka-ui@2.13.0:
+    resolution: {integrity: sha512-yPprSFgfhdLAtqjvETeYCiJh5G9xIHDhGXX/FaRbxvhsHyh9j+tltBJ4xb3BT/M1q2ToYFk5T6RDac2H8nNVcA==}
     peerDependencies:
+      '@nuxt/kit': '>=3.0.0'
+      '@nuxt/schema': '>=3.0.0'
       vue: '>= 3.5.22'
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      '@nuxt/schema':
+        optional: true
 
   require-directory@2.1.1:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
@@ -14967,7 +14974,7 @@ snapshots:
 
   node-releases@2.0.71: {}
 
-  nodemailer@11.1.0: {}
+  nodemailer@11.2.0: {}
 
   nopt@8.1.0:
     dependencies:
@@ -16442,7 +16449,7 @@ snapshots:
       ohash: 2.0.12
       vue: 3.5.48(typescript@6.0.3)
 
-  reka-ui@2.12.0(vue@3.5.48(typescript@6.0.3)):
+  reka-ui@2.13.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.6.0)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.4(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12)))))(@nuxt/schema@4.7.1)(vue@3.5.48(typescript@6.0.3)):
     dependencies:
       '@floating-ui/vue': 2.0.2(vue@3.5.48(typescript@6.0.3))
       '@internationalized/date': 3.12.4
@@ -16454,6 +16461,9 @@ snapshots:
       defu: 6.1.7
       ohash: 2.0.12
       vue: 3.5.48(typescript@6.0.3)
+    optionalDependencies:
+      '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.6.0)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.4(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))
+      '@nuxt/schema': 4.7.1
 
   require-directory@2.1.1: {}
 
