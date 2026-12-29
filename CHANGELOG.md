@@ -67,6 +67,18 @@
 
 * **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
 
+## [23.2.6](https://github.com/dargmuesli/vio/compare/23.2.5...23.2.6) (2026-12-29)
+
+### Bug Fixes
+
+* **sentry:** send valid report headers ([#515](https://github.com/dargmuesli/vio/issues/515)) ([984c1d6](https://github.com/dargmuesli/vio/commit/984c1d62214d8e1114cc75d332e44525fe0b00ae))
+
+## [23.2.5](https://github.com/dargmuesli/vio/compare/23.2.4...23.2.5) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** bump node-forge from 1.4.6 to 1.5.0 ([#513](https://github.com/dargmuesli/vio/issues/513)) ([97764c4](https://github.com/dargmuesli/vio/commit/97764c49a51b1ef2152c90c0e9c8fe241b8f3814))
+
 ## [23.2.4](https://github.com/dargmuesli/vio/compare/23.2.3...23.2.4) (2026-12-27)
 
 ### Bug Fixes
