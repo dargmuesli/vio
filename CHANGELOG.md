@@ -1,3 +1,9 @@
+## [24.0.0-beta.11](https://github.com/dargmuesli/vio/compare/24.0.0-beta.10...24.0.0-beta.11) (2026-12-29)
+
+### Bug Fixes
+
+* **csp:** use the shared preset for nuxt devtools ([#517](https://github.com/dargmuesli/vio/issues/517)) ([25d0096](https://github.com/dargmuesli/vio/commit/25d0096639f4961c20374fa5404bed9efb7502a4))
+
 ## [24.0.0-beta.10](https://github.com/dargmuesli/vio/compare/24.0.0-beta.9...24.0.0-beta.10) (2026-12-29)
 
 ### Features
