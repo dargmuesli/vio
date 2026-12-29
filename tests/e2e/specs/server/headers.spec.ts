@@ -25,7 +25,7 @@ vioTest.describe('headers middleware', () => {
     expect(headers['cross-origin-resource-policy']).toStrictEqual('same-origin')
     expect('expect-ct' in headers).toBeFalsy() // deprecated (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Expect-CT)
     expect(headers.nel).toStrictEqual(
-      '\'{"report_to":"csp-endpoint","max_age":31536000,"include_subdomains":true}\'',
+      '{"report_to":"csp-endpoint","max_age":31536000,"include_subdomains":true}',
     )
     expect(headers['origin-agent-cluster']).toStrictEqual('?1')
     expect(headers['permissions-policy']).toStrictEqual(
@@ -33,7 +33,7 @@ vioTest.describe('headers middleware', () => {
     )
     expect(headers['referrer-policy']).toStrictEqual('no-referrer')
     expect(headers['report-to']).toStrictEqual(
-      '{"group":"csp-endpoint","max_age":10886400,"endpoints":[{"url":"https://o4507259039973376.ingest.de.sentry.io/api/4507260561653840/security/?sentry_key=1e53178c1dba9b39147de4a21853a3e3"}],"include_subdomains":true}}',
+      '{"group":"csp-endpoint","max_age":10886400,"endpoints":[{"url":"https://o4507259039973376.ingest.de.sentry.io/api/4507260561653840/security/?sentry_key=1e53178c1dba9b39147de4a21853a3e3"}],"include_subdomains":true}',
     )
 
     if (process.env.VIO_SERVER === 'dev') {

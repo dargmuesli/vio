@@ -23,11 +23,11 @@ export default defineEventHandler((event) => {
   appendHeader(
     event,
     'NEL',
-    '\'{"report_to":"sentry","max_age":31536000,"include_subdomains":true}\'',
+    '{"report_to":"sentry","max_age":31536000,"include_subdomains":true}',
   )
   appendHeader(
     event,
     'Report-To',
-    `'{"group":"sentry","max_age":31536000,"endpoints":[{"url":"https://${sentryConfig.host}/api/${sentryConfig.project.id}/security/?${securityEndpointParams}"}],"include_subdomains":true}'`,
+    `{"group":"sentry","max_age":31536000,"endpoints":[{"url":"https://${sentryConfig.host}/api/${sentryConfig.project.id}/security/?${securityEndpointParams}"}],"include_subdomains":true}`,
   )
 })
