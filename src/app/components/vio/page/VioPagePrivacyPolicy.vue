@@ -430,6 +430,28 @@
               </template>
             </i18n-t>
           </section>
+
+          <template v-for="service in services" :key="service.id">
+            <section v-if="isEnabled.pluginsTools[service.id]">
+              <h3>{{ service.title }}</h3>
+              <p v-for="paragraph in service.paragraphs" :key="paragraph">
+                {{ paragraph }}
+              </p>
+              <p>
+                {{
+                  t('pluginsToolsTransferUsa', { provider: service.provider })
+                }}
+              </p>
+              <i18n-t keypath="pluginsToolsPrivacyPolicy" tag="p">
+                <template #provider>{{ service.provider }}</template>
+                <template #linkPrivacy>
+                  <VioLink :aria-label="service.link" :to="service.link">
+                    {{ service.link }}
+                  </VioLink>
+                </template>
+              </i18n-t>
+            </section>
+          </template>
         </section>
       </li>
     </ol>
@@ -506,6 +528,12 @@ const {
       fontAwesome?: boolean
       googleMaps?: boolean
       googleReCaptcha?: boolean
+      cloudflare?: boolean
+      cloudflareTurnstile?: boolean
+      cloudflareWebAnalytics?: boolean
+      googleAnalytics?: boolean
+      /** Covers Sentry's EU region with session replays turned off only. */
+      sentry?: boolean
     }
   }
 }>()
@@ -515,6 +543,65 @@ const { t } = useI18n()
 
 // data
 const title = t('title')
+const services = [
+  {
+    id: 'cloudflare',
+    link: 'https://www.cloudflare.com/privacypolicy/',
+    paragraphs: [
+      t('pluginsToolsCloudflareDescription1'),
+      t('pluginsToolsCloudflareDescription2'),
+      t('pluginsToolsCloudflareDescription3'),
+    ],
+    provider: 'Cloudflare',
+    title: t('pluginsToolsCloudflareTitle'),
+  },
+  {
+    id: 'cloudflareTurnstile',
+    link: 'https://www.cloudflare.com/turnstile-privacy-policy/',
+    paragraphs: [
+      t('pluginsToolsCloudflareTurnstileDescription1'),
+      t('pluginsToolsCloudflareTurnstileDescription2'),
+      t('pluginsToolsCloudflareTurnstileDescription3'),
+    ],
+    provider: 'Cloudflare',
+    title: t('pluginsToolsCloudflareTurnstileTitle'),
+  },
+  {
+    id: 'cloudflareWebAnalytics',
+    link: 'https://www.cloudflare.com/privacypolicy/',
+    paragraphs: [
+      t('pluginsToolsCloudflareWebAnalyticsDescription1'),
+      t('pluginsToolsCloudflareWebAnalyticsDescription2'),
+      t('pluginsToolsCloudflareWebAnalyticsDescription3'),
+    ],
+    provider: 'Cloudflare',
+    title: t('pluginsToolsCloudflareWebAnalyticsTitle'),
+  },
+  {
+    id: 'googleAnalytics',
+    link: 'https://policies.google.com/privacy',
+    paragraphs: [
+      t('pluginsToolsGoogleAnalyticsDescription1'),
+      t('pluginsToolsGoogleAnalyticsDescription2'),
+      t('pluginsToolsGoogleAnalyticsDescription3'),
+      t('pluginsToolsGoogleAnalyticsDescription4'),
+    ],
+    provider: 'Google',
+    title: t('pluginsToolsGoogleAnalyticsTitle'),
+  },
+  {
+    id: 'sentry',
+    link: 'https://sentry.io/privacy/',
+    paragraphs: [
+      t('pluginsToolsSentryDescription1'),
+      t('pluginsToolsSentryDescription2'),
+      t('pluginsToolsSentryDescription3'),
+      t('pluginsToolsSentryDescription4'),
+    ],
+    provider: 'Sentry',
+    title: t('pluginsToolsSentryTitle'),
+  },
+] as const
 </script>
 
 <i18n lang="yaml">
@@ -591,7 +678,7 @@ de:
   mandatoryInfoConsentRevocationTitle: Widerruf Ihrer Einwilligung zur Datenverarbeitung
   mandatoryInfoDataChangeDescription: Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung oder Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden.
   mandatoryInfoDataChangeTitle: Auskunft, Löschung und Berichtigung
-  mandatoryInfoDataSharingUsaDescription: Auf unserer Website sind unter anderem Tools von Unternehmen mit Sitz in den USA eingebunden. Wenn diese Tools aktiv sind, können Ihre personenbezogenen Daten an die US-Server der jeweiligen Unternehmen weitergegeben werden. Wir weisen darauf hin, dass die USA kein sicherer Drittstaat im Sinne des EU-Datenschutzrechts sind. US-Unternehmen sind dazu verpflichtet, personenbezogene Daten an Sicherheitsbehörden herauszugeben, ohne dass Sie als Betroffener hiergegen gerichtlich vorgehen könnten. Es kann daher nicht ausgeschlossen werden, dass US-Behörden (z.B. Geheimdienste) Ihre auf US-Servern befindlichen Daten zu Überwachungszwecken verarbeiten, auswerten und dauerhaft speichern. Wir haben auf diese Verarbeitungstätigkeiten keinen Einfluss.
+  mandatoryInfoDataSharingUsaDescription: Auf unserer Website sind unter anderem Tools von Unternehmen mit Sitz in den USA eingebunden. Wenn diese Tools aktiv sind, können Ihre personenbezogenen Daten in die USA übertragen und dort verarbeitet werden. Für Unternehmen, die nach dem EU-US Data Privacy Framework zertifiziert sind, hat die EU-Kommission am 10. Juli 2023 ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Welche der eingesetzten Anbieter zertifiziert sind, entnehmen Sie den Abschnitten zu den jeweiligen Diensten. Es kann nicht ausgeschlossen werden, dass US-Behörden zu Zwecken der Strafverfolgung oder der nationalen Sicherheit auf Daten zugreifen.
   mandatoryInfoDataSharingUsaTitle: Hinweis zur Datenweitergabe in die USA
   mandatoryInfoOppositionDescription: Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit widersprochen. Die Betreiber der Seiten behalten sich ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von Werbeinformationen, etwa durch Spam-E-Mails, vor.
   mandatoryInfoOppositionTitle: Widerspruch gegen Werbe-E-Mails
@@ -660,6 +747,30 @@ de:
   pluginsToolsYouTubeDescription7s: https://policies.google.com/privacy?hl=de
   pluginsToolsYouTubeDescription7: 'Weitere Informationen über Datenschutz bei YouTube finden Sie in deren Datenschutzerklärung unter: {linkPrivacy}.'
   pluginsToolsYouTubeTitle: YouTube mit erweitertem Datenschutz
+  pluginsToolsCloudflareTitle: Cloudflare
+  pluginsToolsCloudflareDescription1: Diese Website nutzt das Content Delivery Network und die Schutzfunktionen von Cloudflare. Anbieter ist die Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA („Cloudflare“).
+  pluginsToolsCloudflareDescription2: Ihre Anfragen an diese Website laufen über das weltweite Netzwerk von Cloudflare. Dabei verarbeitet Cloudflare insbesondere Ihre IP-Adresse, die aufgerufene Adresse, den Zeitpunkt des Zugriffs sowie Angaben zu Browser und Betriebssystem, um Inhalte auszuliefern und Angriffe abzuwehren. Zur Erkennung automatisierter Zugriffe kann Cloudflare technisch notwendige Cookies setzen.
+  pluginsToolsCloudflareDescription3: Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, schnellen und zuverlässigen Bereitstellung dieser Website.
+  pluginsToolsCloudflareTurnstileTitle: Cloudflare Turnstile
+  pluginsToolsCloudflareTurnstileDescription1: Zum Schutz unserer Formulare vor automatisierten Eingaben nutzen wir Turnstile. Anbieter ist die Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA („Cloudflare“).
+  pluginsToolsCloudflareTurnstileDescription2: Wenn Sie eine Seite mit einem geschützten Formular aufrufen, prüft Turnstile, ob die Eingaben von einem Menschen stammen. Dazu wertet es technische Merkmale aus, insbesondere Ihre IP-Adresse, Eigenschaften der verschlüsselten Verbindung, Angaben zu Browser und Betriebssystem sowie das Ergebnis kurzer Rechenaufgaben, die Ihr Browser im Hintergrund löst. Cloudflare verwendet diese Daten in eigener Verantwortung auch dazu, die Erkennung automatisierter Zugriffe zu verbessern.
+  pluginsToolsCloudflareTurnstileDescription3: Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im Schutz unserer Formulare vor Missbrauch und Spam.
+  pluginsToolsCloudflareWebAnalyticsTitle: Cloudflare Web Analytics
+  pluginsToolsCloudflareWebAnalyticsDescription1: Diese Website nutzt Cloudflare Web Analytics, um Seitenaufrufe und Ladezeiten zu messen. Anbieter ist die Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA („Cloudflare“).
+  pluginsToolsCloudflareWebAnalyticsDescription2: Dazu liest ein Skript die Ladezeiten der Seite aus Ihrem Browser aus und übermittelt sie zusammen mit der aufgerufenen Adresse und der zuvor besuchten Seite an Cloudflare. Nach Angaben von Cloudflare werden dafür weder Cookies noch andere Speicher Ihres Browsers verwendet und Besucher nicht anhand ihrer IP-Adresse oder ihres Browsers wiedererkannt.
+  pluginsToolsCloudflareWebAnalyticsDescription3: Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, die Nutzung und die Geschwindigkeit dieser Website zu verstehen und zu verbessern.
+  pluginsToolsGoogleAnalyticsTitle: Google Analytics
+  pluginsToolsGoogleAnalyticsDescription1: Wenn Sie einwilligen, nutzt diese Website den Webanalysedienst Google Analytics. Anbieter ist die Google Ireland Limited („Google“), Gordon House, Barrow Street, Dublin 4, Irland.
+  pluginsToolsGoogleAnalyticsDescription2: Google Analytics erfasst, wie Sie diese Website nutzen, zum Beispiel aufgerufene Seiten, Verweildauer, die zuvor besuchte Seite, Angaben zu Browser und Gerät sowie Ihren ungefähren Standort. Um Besuche zusammenzuführen, speichert es Cookies mit einer zufälligen Kennung auf Ihrem Endgerät („_ga“ und „_ga_“ mit einem Zusatz), die bis zu zwei Jahre gültig sind. Ihre IP-Adresse wird nach Angaben von Google nur zur Bestimmung des ungefähren Standorts verwendet und nicht gespeichert.
+  pluginsToolsGoogleAnalyticsDescription3: Die Verarbeitung erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können sie jederzeit für die Zukunft widerrufen, indem Sie die Cookie-Einstellungen dieser Website öffnen und die Analyse abwählen. Ohne Ihre Einwilligung wird Google Analytics nicht geladen.
+  pluginsToolsGoogleAnalyticsDescription4: Daten, die mit Cookies oder Nutzerkennungen verknüpft sind, werden nach spätestens 14 Monaten gelöscht.
+  pluginsToolsSentryTitle: Sentry
+  pluginsToolsSentryDescription1: Diese Website nutzt Sentry, um technische Fehler zu erkennen und die Leistung der Website zu messen. Anbieter ist die Functional Software, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA („Sentry“).
+  pluginsToolsSentryDescription2: Beim Besuch dieser Website werden technische Daten an Sentry übermittelt. Dazu gehören die aufgerufene Adresse, der Zeitpunkt, Angaben zu Browser, Betriebssystem und Gerätetyp, Lade- und Antwortzeiten sowie Protokollmeldungen. Tritt ein Fehler auf, kommen dessen Beschreibung und die vorausgegangenen Abläufe auf der Seite hinzu, zum Beispiel Klicks und Netzwerkanfragen. Wenn Sie angemeldet sind, werden auch Ihre Benutzerkennung und Ihr Benutzername übermittelt. Ihre IP-Adresse wird beim Verbindungsaufbau technisch bedingt übertragen, ihre Erfassung in den Meldungen haben wir jedoch deaktiviert.
+  pluginsToolsSentryDescription3: Die Meldungen werden in einem Rechenzentrum in Frankfurt am Main gespeichert und höchstens 90 Tage aufbewahrt.
+  pluginsToolsSentryDescription4: Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, Fehler dieser Website schnell zu finden und zu beheben sowie ihren stabilen und sicheren Betrieb zu gewährleisten.
+  pluginsToolsTransferUsa: Dabei können Daten in die USA übertragen werden. {provider} ist nach dem EU-US Data Privacy Framework zertifiziert. Die Übertragung stützt sich auf den dazugehörigen Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).
+  pluginsToolsPrivacyPolicy: 'Weitere Informationen finden Sie in den Datenschutzhinweisen von {provider}: {linkPrivacy}'
   source: Quelle
   summary: Datenschutz auf einen Blick
   title: Datenschutzerklärung
@@ -736,7 +847,7 @@ en:
   mandatoryInfoConsentRevocationTitle: Revocation of your consent to data processing
   mandatoryInfoDataChangeDescription: Within the framework of the applicable legal provisions, you have the right at any time to free information about your stored personal data, its origin and recipient and the purpose of data processing and, if necessary, a right to correction or deletion of this data. For this purpose, as well as for further questions on the subject of personal data, you can contact us at any time at the address given in the imprint.
   mandatoryInfoDataChangeTitle: Information, deletion and correction
-  mandatoryInfoDataSharingUsaDescription: Among other things, tools from companies based in the USA are integrated on our website. If these tools are active, your personal data may be transferred to the US servers of the respective companies. We would like to point out that the USA is not a safe third country in the sense of EU data protection law. US companies are obliged to hand over personal data to security authorities without you as a data subject being able to take legal action against this. It can therefore not be ruled out that US authorities (e.g. intelligence services) process, evaluate and permanently store your data located on US servers for monitoring purposes. We have no influence on these processing activities.
+  mandatoryInfoDataSharingUsaDescription: Among other things, tools from companies based in the USA are integrated on our website. If these tools are active, your personal data may be transferred to the USA and processed there. For companies certified under the EU-U.S. Data Privacy Framework, the EU Commission determined an adequate level of data protection on 10 July 2023 (Art. 45 GDPR). The sections on the individual services state which of the providers are certified. It cannot be ruled out that US authorities access data for the purposes of law enforcement or national security.
   mandatoryInfoDataSharingUsaTitle: Note on data transfer to the USA
   mandatoryInfoOppositionDescription: The use of contact data published within the framework of the imprint obligation to send advertising and information materials not expressly requested is hereby prohibited. The operators of the pages expressly reserve the right to take legal action in the event of the unsolicited sending of advertising information, such as spam e-mails.
   mandatoryInfoOppositionTitle: Objection to advertising e-mails
@@ -805,6 +916,30 @@ en:
   pluginsToolsYouTubeDescription7s: https://policies.google.com/privacy?hl=en
   pluginsToolsYouTubeDescription7: 'For more information about privacy at YouTube, please see their privacy policy at: {linkPrivacy}.'
   pluginsToolsYouTubeTitle: YouTube with enhanced privacy
+  pluginsToolsCloudflareTitle: Cloudflare
+  pluginsToolsCloudflareDescription1: This website uses the content delivery network and the protective features of Cloudflare. The provider is Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (“Cloudflare”).
+  pluginsToolsCloudflareDescription2: Your requests to this website pass through the global network of Cloudflare. In doing so, Cloudflare processes in particular your IP address, the requested address, the time of access and details about your browser and operating system in order to deliver content and fend off attacks. Cloudflare may set technically necessary cookies to detect automated access.
+  pluginsToolsCloudflareDescription3: The processing is based on Art. 6 para. 1 lit. f GDPR. Our legitimate interest is to provide this website securely, quickly and reliably.
+  pluginsToolsCloudflareTurnstileTitle: Cloudflare Turnstile
+  pluginsToolsCloudflareTurnstileDescription1: We use Turnstile to protect our forms from automated input. The provider is Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (“Cloudflare”).
+  pluginsToolsCloudflareTurnstileDescription2: When you open a page with a protected form, Turnstile checks whether the input comes from a human. To do so, it evaluates technical characteristics, in particular your IP address, properties of the encrypted connection, details about your browser and operating system and the result of short computing tasks that your browser solves in the background. Cloudflare also uses this data under its own responsibility to improve the detection of automated access.
+  pluginsToolsCloudflareTurnstileDescription3: The processing is based on Art. 6 para. 1 lit. f GDPR. Our legitimate interest is to protect our forms from abuse and spam.
+  pluginsToolsCloudflareWebAnalyticsTitle: Cloudflare Web Analytics
+  pluginsToolsCloudflareWebAnalyticsDescription1: This website uses Cloudflare Web Analytics to measure page views and loading times. The provider is Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (“Cloudflare”).
+  pluginsToolsCloudflareWebAnalyticsDescription2: For this purpose, a script reads the loading times of the page from your browser and sends them to Cloudflare together with the requested address and the previously visited page. According to Cloudflare, neither cookies nor other storage of your browser are used for this, and visitors are not recognized by their IP address or browser.
+  pluginsToolsCloudflareWebAnalyticsDescription3: The processing is based on Art. 6 para. 1 lit. f GDPR. Our legitimate interest is to understand and improve the use and the speed of this website.
+  pluginsToolsGoogleAnalyticsTitle: Google Analytics
+  pluginsToolsGoogleAnalyticsDescription1: If you consent, this website uses the web analytics service Google Analytics. The provider is Google Ireland Limited (“Google”), Gordon House, Barrow Street, Dublin 4, Ireland.
+  pluginsToolsGoogleAnalyticsDescription2: Google Analytics records how you use this website, for example the pages you visit, the time you spend on them, the previously visited page, details about your browser and device and your approximate location. To connect visits, it stores cookies with a random identifier on your device (“_ga” and “_ga_” with a suffix), which are valid for up to two years. According to Google, your IP address is only used to determine the approximate location and is not stored.
+  pluginsToolsGoogleAnalyticsDescription3: The processing is based exclusively on your consent (Art. 6 para. 1 lit. a GDPR and Section 25 para. 1 TDDDG). You can revoke it at any time with effect for the future by opening the cookie settings of this website and deselecting analytics. Google Analytics is not loaded without your consent.
+  pluginsToolsGoogleAnalyticsDescription4: Data linked to cookies or user identifiers is deleted after 14 months at the latest.
+  pluginsToolsSentryTitle: Sentry
+  pluginsToolsSentryDescription1: This website uses Sentry to detect technical errors and to measure the performance of the website. The provider is Functional Software, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA (“Sentry”).
+  pluginsToolsSentryDescription2: When you visit this website, technical data is sent to Sentry. This includes the requested address, the time, details about your browser, operating system and device type, loading and response times and log messages. If an error occurs, its description and the preceding events on the page are added, for example clicks and network requests. If you are signed in, your user identifier and username are sent as well. Your IP address is transmitted for technical reasons when the connection is established, but we have disabled its collection in the reports.
+  pluginsToolsSentryDescription3: The reports are stored in a data center in Frankfurt am Main, Germany, and kept for 90 days at most.
+  pluginsToolsSentryDescription4: The processing is based on Art. 6 para. 1 lit. f GDPR. Our legitimate interest is to find and fix errors of this website quickly and to keep it running stably and securely.
+  pluginsToolsTransferUsa: Data may be transferred to the USA in the process. {provider} is certified under the EU-U.S. Data Privacy Framework. The transfer is based on the corresponding adequacy decision of the EU Commission (Art. 45 GDPR).
+  pluginsToolsPrivacyPolicy: 'Further information can be found in the privacy notice of {provider}: {linkPrivacy}'
   source: Source
   summary: Data protection at a glance
   title: Privacy Policy

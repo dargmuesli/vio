@@ -51,6 +51,11 @@
       //   fontAwesome: true,
       //   googleMaps: true,
       //   googleReCaptcha: true,
+      //   cloudflare: true,
+      //   cloudflareTurnstile: true,
+      //   cloudflareWebAnalytics: true,
+      //   googleAnalytics: true,
+      //   sentry: true,
       // },
     }"
   />
