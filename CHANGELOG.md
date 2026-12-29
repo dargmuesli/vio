@@ -1,3 +1,9 @@
+## [23.3.0](https://github.com/dargmuesli/vio/compare/23.2.6...23.3.0) (2026-12-29)
+
+### Features
+
+* **privacy-policy:** cover cloudflare, google analytics and sentry ([#516](https://github.com/dargmuesli/vio/issues/516)) ([3bcff92](https://github.com/dargmuesli/vio/commit/3bcff92930e142d3fdc68438242340e9da750a3f))
+
 ## [23.2.6](https://github.com/dargmuesli/vio/compare/23.2.5...23.2.6) (2026-12-29)
 
 ### Bug Fixes
