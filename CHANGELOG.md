@@ -1,3 +1,10 @@
+## [24.0.0-beta.9](https://github.com/dargmuesli/vio/compare/24.0.0-beta.8...24.0.0-beta.9) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** bump node-forge from 1.4.6 to 1.5.0 ([#513](https://github.com/dargmuesli/vio/issues/513)) ([97764c4](https://github.com/dargmuesli/vio/commit/97764c49a51b1ef2152c90c0e9c8fe241b8f3814))
+* **sentry:** send valid report headers ([#515](https://github.com/dargmuesli/vio/issues/515)) ([984c1d6](https://github.com/dargmuesli/vio/commit/984c1d62214d8e1114cc75d332e44525fe0b00ae))
+
 ## [24.0.0-beta.8](https://github.com/dargmuesli/vio/compare/24.0.0-beta.7...24.0.0-beta.8) (2026-12-29)
 
 ### ⚠ BREAKING CHANGES
