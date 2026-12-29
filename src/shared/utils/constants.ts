@@ -4,6 +4,7 @@ import {
   type CspPreset,
   googleAnalytics,
   nuxt,
+  nuxtDevtools,
   nuxtSkewProtection,
   sentry,
 } from '@dargmuesli/csp-presets'
@@ -34,6 +35,7 @@ export const VIO_GET_CSP_PRESETS = ({
     cloudflareTurnstile(),
     googleAnalytics(),
     nuxt({ siteUrl }),
+    ...(process.env.NODE_ENV === 'development' ? [nuxtDevtools()] : []),
     nuxtSkewProtection(),
     ...(sentryOptions?.host && sentryOptions.projectId
       ? [
@@ -46,13 +48,7 @@ export const VIO_GET_CSP_PRESETS = ({
     {
       'frame-src': [
         'https://www.googletagmanager.com', // Google's service worker
-        ...(process.env.NODE_ENV === 'development'
-          ? [`${siteUrl}__nuxt_devtools__/client/`]
-          : []),
       ],
-      ...(process.env.NODE_ENV === 'development'
-        ? { 'frame-ancestors': ["'self'"] } // nuxt-og-image
-        : {}),
       'img-src': [
         "'self'", // e.g. favicon
         'data:', // external link icon
