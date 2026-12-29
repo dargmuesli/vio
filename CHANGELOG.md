@@ -1,3 +1,9 @@
+## [23.2.6](https://github.com/dargmuesli/vio/compare/23.2.5...23.2.6) (2026-12-29)
+
+### Bug Fixes
+
+* **sentry:** send valid report headers ([#515](https://github.com/dargmuesli/vio/issues/515)) ([984c1d6](https://github.com/dargmuesli/vio/commit/984c1d62214d8e1114cc75d332e44525fe0b00ae))
+
 ## [23.2.5](https://github.com/dargmuesli/vio/compare/23.2.4...23.2.5) (2026-12-29)
 
 ### Bug Fixes
