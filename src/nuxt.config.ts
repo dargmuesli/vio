@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 
+import { applyCspPresets } from '@dargmuesli/csp-presets'
 import tailwindcss from '@tailwindcss/vite'
 import { defu } from 'defu'
 import { createResolver } from 'nuxt/kit'
@@ -19,7 +20,7 @@ import {
 import {
   GTAG_COOKIE_ID,
   TIMEZONE_COOKIE_NAME,
-  VIO_GET_CSP,
+  VIO_GET_CSP_PRESETS,
   VIO_SITE_NAME,
 } from './shared/utils/constants.ts'
 
@@ -125,18 +126,17 @@ export default defineNuxtConfig(
             nuxtConfigSecurityHeaders.contentSecurityPolicy
           ) {
             if (nuxt.options.nitro.static) {
-              nuxtConfigSecurityHeaders.contentSecurityPolicy = defu(
-                VIO_GET_CSP({
-                  sentry:
-                    NUXT_PUBLIC_SENTRY_HOST && NUXT_PUBLIC_SENTRY_PROJECT_ID
-                      ? {
-                          host: NUXT_PUBLIC_SENTRY_HOST,
-                          projectId: NUXT_PUBLIC_SENTRY_PROJECT_ID,
-                        }
-                      : undefined,
+              nuxtConfigSecurityHeaders.contentSecurityPolicy = applyCspPresets(
+                nuxtConfigSecurityHeaders.contentSecurityPolicy,
+                ...VIO_GET_CSP_PRESETS({
+                  sentry: {
+                    host: NUXT_PUBLIC_SENTRY_HOST,
+                    projectId: NUXT_PUBLIC_SENTRY_PROJECT_ID,
+                    replay:
+                      nuxt.options.runtimeConfig.public.sentry.features.replay,
+                  },
                   siteUrl: new URL(SITE_URL),
                 }),
-                nuxtConfigSecurityHeaders.contentSecurityPolicy,
               )
             }
 
@@ -354,7 +354,7 @@ export default defineNuxtConfig(
             'style-src': false as const,
             'style-src-attr': false as const,
             'style-src-elem': false as const,
-            'upgrade-insecure-requests': false,
+            'upgrade-insecure-requests': true,
             'worker-src': false as const,
           },
           xXSSProtection: '1; mode=block', // TODO: set back to `0` once CSP does not use `unsafe-*` anymore (https://github.com/maevsi/maevsi/issues/1047)

@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@dargmuesli/csp-presets": "0.1.0",
     "@dargmuesli/nuxt-cookie-control": "10.1.0",
     "@eslint/compat": "2.1.1",
     "@heroicons/vue": "2.2.0",
