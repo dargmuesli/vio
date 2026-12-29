@@ -1,8 +1,9 @@
-import { defu } from 'defu'
+import { applyCspPresets } from '@dargmuesli/csp-presets'
 import { definePlugin } from 'nitro'
 import type { ModuleOptions } from 'nuxt-security'
+import { useRuntimeConfig } from 'nuxt/server'
 
-import { VIO_GET_CSP } from '../../shared/utils/constants'
+import { VIO_GET_CSP_PRESETS } from '../../shared/utils/constants'
 import { useSiteUrl } from '../utils/site'
 
 // remove invalid `'none'`s and duplicates
@@ -40,15 +41,18 @@ export default definePlugin((nitroApp) => {
   ).hook('nuxt-security:routeRules', async (routeRules) => {
     const { siteUrlTyped: siteUrl } = useSiteUrl()
 
-    routeRules['/**'] = cleanupCsp(
-      defu(
-        {
-          headers: {
-            contentSecurityPolicy: VIO_GET_CSP({ siteUrl }),
-          },
-        },
-        routeRules['/**'],
-      ),
+    const { features, host, project } = useRuntimeConfig().public.sentry
+    const headers = routeRules['/**']?.headers
+
+    if (!headers?.contentSecurityPolicy) return
+
+    headers.contentSecurityPolicy = applyCspPresets(
+      headers.contentSecurityPolicy,
+      ...VIO_GET_CSP_PRESETS({
+        sentry: { host, projectId: project.id, replay: features.replay },
+        siteUrl,
+      }),
     )
+    cleanupCsp(routeRules['/**'])
   })
 })
