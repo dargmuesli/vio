@@ -1,3 +1,13 @@
+## [24.0.0-beta.8](https://github.com/dargmuesli/vio/compare/24.0.0-beta.7...24.0.0-beta.8) (2026-12-29)
+
+### ⚠ BREAKING CHANGES
+
+* **csp:** use shared presets (#514)
+
+### Features
+
+* **csp:** use shared presets ([#514](https://github.com/dargmuesli/vio/issues/514)) ([e362dd2](https://github.com/dargmuesli/vio/commit/e362dd253f71d540555cb86b1c532e23a6bc6426))
+
 ## [24.0.0-beta.7](https://github.com/dargmuesli/vio/compare/24.0.0-beta.6...24.0.0-beta.7) (2026-12-27)
 
 ### Bug Fixes
