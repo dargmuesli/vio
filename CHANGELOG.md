@@ -1,3 +1,10 @@
+## [24.0.0-beta.12](https://github.com/dargmuesli/vio/compare/24.0.0-beta.11...24.0.0-beta.12) (2026-12-29)
+
+### Bug Fixes
+
+* **csp:** allow style attributes on static sites ([#519](https://github.com/dargmuesli/vio/issues/519)) ([21e0167](https://github.com/dargmuesli/vio/commit/21e0167cf33c6fa80a7a125069ffb96402d083d0))
+* **email:** parse transport from environment ([#518](https://github.com/dargmuesli/vio/issues/518)) ([c3cb52e](https://github.com/dargmuesli/vio/commit/c3cb52e50cf13e84bcfc6b787634a0d43c3a9689))
+
 ## [24.0.0-beta.11](https://github.com/dargmuesli/vio/compare/24.0.0-beta.10...24.0.0-beta.11) (2026-12-29)
 
 ### Bug Fixes
