@@ -61,6 +61,9 @@ export const VIO_GET_CSP_PRESETS = ({
         "'unsafe-inline'", // TODO: replace with "'nonce-{{nonce}}'" once vue-sonner supports it
         "'self'", // TODO: `${siteUrl}_nuxt/`, // bundle
       ], // TODO: use `style-src-elem` once Playwright WebKit supports it
+      'style-src-attr': [
+        "'unsafe-inline'", // vue-sonner, as the hashes of static sites disable `'unsafe-inline'` in `style-src`
+      ],
     },
   ]
 }
