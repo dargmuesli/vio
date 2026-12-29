@@ -218,7 +218,7 @@ export default defineNuxtConfig(
         vio: {
           email: {
             nodemailer: {
-              transport: undefined,
+              transport: {}, // an object default makes Nuxt parse the environment variable as JSON, any other leaves it a string
             },
           },
         },
