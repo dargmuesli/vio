@@ -79,6 +79,7 @@ export const POLYFILLS = [
 ]
 export const REGEX_UUID =
   /^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$/
+export const SENTRY_COOKIE_ID = 'sentry'
 export const STATE_KEY_NOW = 'dateTimeNow'
 export const STATE_KEY_FROM_TO = 'dateTimeFromTo'
 export const TESTING_COOKIE_NAME = 'vio_is-testing'

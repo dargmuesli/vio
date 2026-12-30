@@ -543,6 +543,9 @@ const { t } = useI18n()
 
 // data
 const title = t('title')
+const isSentryOptional =
+  getSentryConsent({ cookies: useCookieControl().moduleOptions.cookies }) !==
+  undefined
 const services = [
   {
     id: 'cloudflare',
@@ -593,10 +596,14 @@ const services = [
     id: 'sentry',
     link: 'https://sentry.io/privacy/',
     paragraphs: [
-      t('pluginsToolsSentryDescription1'),
+      isSentryOptional
+        ? t('pluginsToolsSentryDescription1Consent')
+        : t('pluginsToolsSentryDescription1'),
       t('pluginsToolsSentryDescription2'),
       t('pluginsToolsSentryDescription3'),
-      t('pluginsToolsSentryDescription4'),
+      isSentryOptional
+        ? t('pluginsToolsSentryDescription4Consent')
+        : t('pluginsToolsSentryDescription4'),
     ],
     provider: 'Sentry',
     title: t('pluginsToolsSentryTitle'),
@@ -766,9 +773,11 @@ de:
   pluginsToolsGoogleAnalyticsDescription4: Daten, die mit Cookies oder Nutzerkennungen verknüpft sind, werden nach spätestens 14 Monaten gelöscht.
   pluginsToolsSentryTitle: Sentry
   pluginsToolsSentryDescription1: Diese Website nutzt Sentry, um technische Fehler zu erkennen und die Leistung der Website zu messen. Anbieter ist die Functional Software, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA („Sentry“).
+  pluginsToolsSentryDescription1Consent: Wenn Sie einwilligen, nutzt diese Website Sentry, um technische Fehler zu erkennen und die Leistung der Website zu messen. Anbieter ist die Functional Software, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA („Sentry“).
   pluginsToolsSentryDescription2: Beim Besuch dieser Website werden technische Daten an Sentry übermittelt. Dazu gehören die aufgerufene Adresse, der Zeitpunkt, Angaben zu Browser, Betriebssystem und Gerätetyp, Lade- und Antwortzeiten sowie Protokollmeldungen. Tritt ein Fehler auf, kommen dessen Beschreibung und die vorausgegangenen Abläufe auf der Seite hinzu, zum Beispiel Klicks und Netzwerkanfragen. Wenn Sie angemeldet sind, werden auch Ihre Benutzerkennung und Ihr Benutzername übermittelt. Ihre IP-Adresse wird beim Verbindungsaufbau technisch bedingt übertragen, ihre Erfassung in den Meldungen haben wir jedoch deaktiviert.
   pluginsToolsSentryDescription3: Die Meldungen werden in einem Rechenzentrum in Frankfurt am Main gespeichert und höchstens 90 Tage aufbewahrt.
   pluginsToolsSentryDescription4: Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, Fehler dieser Website schnell zu finden und zu beheben sowie ihren stabilen und sicheren Betrieb zu gewährleisten.
+  pluginsToolsSentryDescription4Consent: Die Verarbeitung in Ihrem Browser erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können sie jederzeit für die Zukunft widerrufen, indem Sie die Cookie-Einstellungen dieser Website öffnen und Sentry abwählen. Fehler auf unserem Server erfassen wir auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO, da wir ein berechtigtes Interesse an einem stabilen und sicheren Betrieb haben.
   pluginsToolsTransferUsa: Dabei können Daten in die USA übertragen werden. {provider} ist nach dem EU-US Data Privacy Framework zertifiziert. Die Übertragung stützt sich auf den dazugehörigen Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).
   pluginsToolsPrivacyPolicy: 'Weitere Informationen finden Sie in den Datenschutzhinweisen von {provider}: {linkPrivacy}'
   source: Quelle
@@ -935,9 +944,11 @@ en:
   pluginsToolsGoogleAnalyticsDescription4: Data linked to cookies or user identifiers is deleted after 14 months at the latest.
   pluginsToolsSentryTitle: Sentry
   pluginsToolsSentryDescription1: This website uses Sentry to detect technical errors and to measure the performance of the website. The provider is Functional Software, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA (“Sentry”).
+  pluginsToolsSentryDescription1Consent: If you consent, this website uses Sentry to detect technical errors and to measure the performance of the website. The provider is Functional Software, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA (“Sentry”).
   pluginsToolsSentryDescription2: When you visit this website, technical data is sent to Sentry. This includes the requested address, the time, details about your browser, operating system and device type, loading and response times and log messages. If an error occurs, its description and the preceding events on the page are added, for example clicks and network requests. If you are signed in, your user identifier and username are sent as well. Your IP address is transmitted for technical reasons when the connection is established, but we have disabled its collection in the reports.
   pluginsToolsSentryDescription3: The reports are stored in a data center in Frankfurt am Main, Germany, and kept for 90 days at most.
   pluginsToolsSentryDescription4: The processing is based on Art. 6 para. 1 lit. f GDPR. Our legitimate interest is to find and fix errors of this website quickly and to keep it running stably and securely.
+  pluginsToolsSentryDescription4Consent: The processing in your browser is based solely on your consent (Art. 6 para. 1 lit. a GDPR and § 25 para. 1 TDDDG). You can withdraw it at any time for the future by opening the cookie settings of this website and deselecting Sentry. We record errors on our server based on Art. 6 para. 1 lit. f GDPR, as we have a legitimate interest in keeping this website running stably and securely.
   pluginsToolsTransferUsa: Data may be transferred to the USA in the process. {provider} is certified under the EU-U.S. Data Privacy Framework. The transfer is based on the corresponding adequacy decision of the EU Commission (Art. 45 GDPR).
   pluginsToolsPrivacyPolicy: 'Further information can be found in the privacy notice of {provider}: {linkPrivacy}'
   source: Source

@@ -1,11 +1,12 @@
 import * as Sentry from '@sentry/nuxt'
 
 import { getTracePropagationTargets } from './node/networking'
+import { getSentryConsent } from './shared/utils/sentry'
 
 const runtimeConfig = useRuntimeConfig()
 const sharedSentryConfig = useSharedSentryConfig()
 
-if (sharedSentryConfig.dsn) {
+const initialize = () => {
   const features = runtimeConfig.public.sentry.features
 
   Sentry.init({
@@ -53,6 +54,32 @@ if (sharedSentryConfig.dsn) {
       services: runtimeConfig.public.vio.services,
     }),
   })
+}
+
+if (sharedSentryConfig.dsn) {
+  const { cookieControl } = runtimeConfig.public
+  const consent = getSentryConsent({
+    cookieIds: useCookie(cookieControl.cookieNameCookiesEnabledIds).value,
+    cookies: cookieControl.cookies,
+  })
+
+  if (consent !== false) initialize()
+
+  if (consent !== undefined) {
+    // the consent module's state is not available before all plugins ran
+    useNuxtApp().hook('app:created', () => {
+      watch(useCookieControl().cookiesEnabledIds, (cookieIds) => {
+        const isAllowed = !!cookieIds?.includes(SENTRY_COOKIE_ID)
+        const client = Sentry.getClient()
+
+        // Tracing only starts with the next page load, as the SDK sets it up before the app exists.
+        if (client) client.getOptions().enabled = isAllowed
+        else if (isAllowed) initialize()
+
+        if (!isAllowed) Sentry.getReplay()?.stop() // sends on its own, whether or not the client is enabled
+      })
+    })
+  }
 } else {
   console.warn(
     'Sentry configuration is incomplete, skipping Sentry initialization.',

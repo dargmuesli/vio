@@ -1,4 +1,6 @@
-import { defineEventHandler, useRuntimeConfig } from 'nuxt/server'
+import { defineEventHandler, getCookie, useRuntimeConfig } from 'nuxt/server'
+
+import { getSentryConsent } from '../../shared/utils/sentry'
 
 export default defineEventHandler((event) => {
   const runtimeConfig = useRuntimeConfig()
@@ -22,12 +24,19 @@ export default defineEventHandler((event) => {
     .filter(Boolean)
     .join('&')
 
+  const { cookieControl } = runtimeConfig.public
+  const consent = getSentryConsent({
+    cookieIds: getCookie(event, cookieControl.cookieNameCookiesEnabledIds),
+    cookies: cookieControl.cookies,
+  })
+  const maxAge = consent === false ? 0 : 31536000 // zero makes browsers forget the policy
+
   event.res.headers.append(
     'NEL',
-    '{"report_to":"sentry","max_age":31536000,"include_subdomains":true}',
+    `{"report_to":"sentry","max_age":${maxAge},"include_subdomains":true}`,
   )
   event.res.headers.append(
     'Report-To',
-    `{"group":"sentry","max_age":31536000,"endpoints":[{"url":"https://${sentryConfig.host}/api/${sentryConfig.project.id}/security/?${securityEndpointParams}"}],"include_subdomains":true}`,
+    `{"group":"sentry","max_age":${maxAge},"endpoints":[{"url":"https://${sentryConfig.host}/api/${sentryConfig.project.id}/security/?${securityEndpointParams}"}],"include_subdomains":true}`,
   )
 })
