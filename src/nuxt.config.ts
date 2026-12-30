@@ -1,8 +1,10 @@
 import { fileURLToPath } from 'node:url'
 
+import { applyCspPresets } from '@dargmuesli/csp-presets'
 import tailwindcss from '@tailwindcss/vite'
 import { defu } from 'defu'
 import { createResolver } from 'nuxt/kit'
+import type { NuxtSecurityRouteRules } from 'nuxt-security'
 
 import {
   IS_IN_STACK,
@@ -14,13 +16,13 @@ import {
   NUXT_PUBLIC_SENTRY_RELEASE,
   SITE_URL,
   VIO_NUXT_BASE_CONFIG,
-} from './node/static'
+} from './node/static/index.ts'
 import {
   GTAG_COOKIE_ID,
   TIMEZONE_COOKIE_NAME,
-  VIO_GET_CSP,
+  VIO_GET_CSP_PRESETS,
   VIO_SITE_NAME,
-} from './shared/utils/constants'
+} from './shared/utils/constants.ts'
 
 const { resolve } = createResolver(import.meta.url)
 // Nuxt resolves a layer's bare module names from the project's and its own directories before the layer's, so a consumer whose package manager hoists another version of a module would install that one instead of this layer's dependency
@@ -70,25 +72,16 @@ export default defineNuxtConfig(
         },
       },
       experimental: {
-        defaults: {
-          navigateTo: {
-            noopener: true,
-          },
-        },
         early404: true,
-        extractSerializablePageMeta: true,
-        inlineErrorRendering: true,
         inlineRouteRules: true,
-        navigateToEarlyReturn: true,
         prefetchPreloadTags: true,
         prerenderErrorPages: true,
-        routeTypedFetch: true,
         staticRoutes: true,
         strictRouteTypes: true,
-        typedPages: true,
         typescriptPlugin: true,
-        viteEnvironmentApi: true,
-        watcher: 'builder',
+      },
+      future: {
+        compatibilityVersion: 5,
       },
       hooks: {
         // consumers' generated tsconfigs exclude `node_modules`, so this layer's type augmentations need explicit references
@@ -133,18 +126,17 @@ export default defineNuxtConfig(
             nuxtConfigSecurityHeaders.contentSecurityPolicy
           ) {
             if (nuxt.options.nitro.static) {
-              nuxtConfigSecurityHeaders.contentSecurityPolicy = defu(
-                VIO_GET_CSP({
-                  sentry:
-                    NUXT_PUBLIC_SENTRY_HOST && NUXT_PUBLIC_SENTRY_PROJECT_ID
-                      ? {
-                          host: NUXT_PUBLIC_SENTRY_HOST,
-                          projectId: NUXT_PUBLIC_SENTRY_PROJECT_ID,
-                        }
-                      : undefined,
+              nuxtConfigSecurityHeaders.contentSecurityPolicy = applyCspPresets(
+                nuxtConfigSecurityHeaders.contentSecurityPolicy,
+                ...VIO_GET_CSP_PRESETS({
+                  sentry: {
+                    host: NUXT_PUBLIC_SENTRY_HOST,
+                    projectId: NUXT_PUBLIC_SENTRY_PROJECT_ID,
+                    replay:
+                      nuxt.options.runtimeConfig.public.sentry.features.replay,
+                  },
                   siteUrl: new URL(SITE_URL),
                 }),
-                nuxtConfigSecurityHeaders.contentSecurityPolicy,
               )
             }
 
@@ -167,14 +159,6 @@ export default defineNuxtConfig(
       ],
       nitro: {
         compressPublicAssets: true,
-        experimental: {
-          asyncContext: true,
-        },
-      },
-      router: {
-        options: {
-          sensitive: true,
-        },
       },
       routeRules: {
         '/**': {
@@ -234,7 +218,7 @@ export default defineNuxtConfig(
         vio: {
           email: {
             nodemailer: {
-              transport: undefined,
+              transport: {}, // an object default makes Nuxt parse the environment variable as JSON, any other leaves it a string
             },
           },
         },
@@ -370,7 +354,7 @@ export default defineNuxtConfig(
             'style-src': false as const,
             'style-src-attr': false as const,
             'style-src-elem': false as const,
-            'upgrade-insecure-requests': false,
+            'upgrade-insecure-requests': true,
             'worker-src': false as const,
           },
           xXSSProtection: '1; mode=block', // TODO: set back to `0` once CSP does not use `unsafe-*` anymore (https://github.com/maevsi/maevsi/issues/1047)
@@ -476,3 +460,10 @@ export default defineNuxtConfig(
     }),
   ),
 )
+
+// nuxt-security types its route rules for Nitro v2 only // TODO: remove once it types them for Nitro v3 (https://github.com/Baroshem/nuxt-security/issues/782)
+declare module 'nitro/types' {
+  interface RouteRuleConfig {
+    security?: NuxtSecurityRouteRules
+  }
+}

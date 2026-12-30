@@ -1,3 +1,104 @@
+## [24.0.0-beta.13](https://github.com/dargmuesli/vio/compare/24.0.0-beta.12...24.0.0-beta.13) (2026-12-30)
+
+### Features
+
+* **sentry:** wait for consent where a site asks for it ([#520](https://github.com/dargmuesli/vio/issues/520)) ([0a8b490](https://github.com/dargmuesli/vio/commit/0a8b490fbf633f03182ec23aea5da81f78e57aab))
+
+## [24.0.0-beta.12](https://github.com/dargmuesli/vio/compare/24.0.0-beta.11...24.0.0-beta.12) (2026-12-29)
+
+### Bug Fixes
+
+* **csp:** allow style attributes on static sites ([#519](https://github.com/dargmuesli/vio/issues/519)) ([21e0167](https://github.com/dargmuesli/vio/commit/21e0167cf33c6fa80a7a125069ffb96402d083d0))
+* **email:** parse transport from environment ([#518](https://github.com/dargmuesli/vio/issues/518)) ([c3cb52e](https://github.com/dargmuesli/vio/commit/c3cb52e50cf13e84bcfc6b787634a0d43c3a9689))
+
+## [24.0.0-beta.11](https://github.com/dargmuesli/vio/compare/24.0.0-beta.10...24.0.0-beta.11) (2026-12-29)
+
+### Bug Fixes
+
+* **csp:** use the shared preset for nuxt devtools ([#517](https://github.com/dargmuesli/vio/issues/517)) ([25d0096](https://github.com/dargmuesli/vio/commit/25d0096639f4961c20374fa5404bed9efb7502a4))
+
+## [24.0.0-beta.10](https://github.com/dargmuesli/vio/compare/24.0.0-beta.9...24.0.0-beta.10) (2026-12-29)
+
+### Features
+
+* **privacy-policy:** cover cloudflare, google analytics and sentry ([#516](https://github.com/dargmuesli/vio/issues/516)) ([3bcff92](https://github.com/dargmuesli/vio/commit/3bcff92930e142d3fdc68438242340e9da750a3f))
+
+## [24.0.0-beta.9](https://github.com/dargmuesli/vio/compare/24.0.0-beta.8...24.0.0-beta.9) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** bump node-forge from 1.4.6 to 1.5.0 ([#513](https://github.com/dargmuesli/vio/issues/513)) ([97764c4](https://github.com/dargmuesli/vio/commit/97764c49a51b1ef2152c90c0e9c8fe241b8f3814))
+* **sentry:** send valid report headers ([#515](https://github.com/dargmuesli/vio/issues/515)) ([984c1d6](https://github.com/dargmuesli/vio/commit/984c1d62214d8e1114cc75d332e44525fe0b00ae))
+
+## [24.0.0-beta.8](https://github.com/dargmuesli/vio/compare/24.0.0-beta.7...24.0.0-beta.8) (2026-12-29)
+
+### ⚠ BREAKING CHANGES
+
+* **csp:** use shared presets (#514)
+
+### Features
+
+* **csp:** use shared presets ([#514](https://github.com/dargmuesli/vio/issues/514)) ([e362dd2](https://github.com/dargmuesli/vio/commit/e362dd253f71d540555cb86b1c532e23a6bc6426))
+
+## [24.0.0-beta.7](https://github.com/dargmuesli/vio/compare/24.0.0-beta.6...24.0.0-beta.7) (2026-12-27)
+
+### Bug Fixes
+
+* **nuxt:** resolve modules from the layer ([#511](https://github.com/dargmuesli/vio/issues/511)) ([c429f38](https://github.com/dargmuesli/vio/commit/c429f388832ce16739c66681b1fc32921c957107))
+
+## [24.0.0-beta.6](https://github.com/dargmuesli/vio/compare/24.0.0-beta.5...24.0.0-beta.6) (2026-12-26)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([6fd1b78](https://github.com/dargmuesli/vio/commit/6fd1b7894db7650a01625d36f05da5d8a7c4a644))
+* **docker:** resolve dockerfile lint findings ([#510](https://github.com/dargmuesli/vio/issues/510)) ([a51a525](https://github.com/dargmuesli/vio/commit/a51a52592d727be09c3cb9c59f6655d4447d1624))
+* **sentry:** pin every data collection category ([#509](https://github.com/dargmuesli/vio/issues/509)) ([c279460](https://github.com/dargmuesli/vio/commit/c27946082fdb6fd11dbcba53fc7db7965d4602da))
+
+## [24.0.0-beta.5](https://github.com/dargmuesli/vio/compare/24.0.0-beta.4...24.0.0-beta.5) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** patch nuxt-security's prerender plugin order ([#508](https://github.com/dargmuesli/vio/issues/508)) ([a4b1615](https://github.com/dargmuesli/vio/commit/a4b16156b9dfd9d68ec334046a89c2e0b14338e9))
+
+## [24.0.0-beta.4](https://github.com/dargmuesli/vio/compare/24.0.0-beta.3...24.0.0-beta.4) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** drop the fixed nitro v3 workarounds ([#507](https://github.com/dargmuesli/vio/issues/507)) ([7fb2710](https://github.com/dargmuesli/vio/commit/7fb2710ea367097406052b7b420cbdeba6363cc9))
+
+## [24.0.0-beta.3](https://github.com/dargmuesli/vio/compare/24.0.0-beta.2...24.0.0-beta.3) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** build with nitro v3 (#506)
+
+### Features
+
+* **deps:** build with nitro v3 ([#506](https://github.com/dargmuesli/vio/issues/506)) ([9359120](https://github.com/dargmuesli/vio/commit/9359120e160b2687c146fcf0b842e9944a8a319b))
+
+## [24.0.0-beta.2](https://github.com/dargmuesli/vio/compare/24.0.0-beta.1...24.0.0-beta.2) (2026-12-10)
+
+### Features
+
+* **nuxt:** adopt nuxt 4.7 opt-ins ([#503](https://github.com/dargmuesli/vio/issues/503)) ([7662029](https://github.com/dargmuesli/vio/commit/76620295dbb01dfe36e9ee7bc417be38ebca7455))
+* **nuxt:** match routes case-sensitively and type-check in development ([#504](https://github.com/dargmuesli/vio/issues/504)) ([98d7a6d](https://github.com/dargmuesli/vio/commit/98d7a6d7af82d62b85d1008e4f6d21eee3e94a81))
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([f35e71f](https://github.com/dargmuesli/vio/commit/f35e71fd0f0f2de356c79ded1879ff7f3c68156b))
+* **nuxt:** keep server auto-imports for extending projects ([#505](https://github.com/dargmuesli/vio/issues/505)) ([f7ec6a8](https://github.com/dargmuesli/vio/commit/f7ec6a84dfb93e39f87a6ea15f6e22a40cd87d4f))
+* **sentry:** narrow i18n base url for consumers ([#498](https://github.com/dargmuesli/vio/issues/498)) ([ff46404](https://github.com/dargmuesli/vio/commit/ff46404f0ef6eb2d487cd24ce0aaf0a3b68b7904))
+
+## [24.0.0-beta.1](https://github.com/dargmuesli/vio/compare/23.1.10...24.0.0-beta.1) (2026-11-26)
+
+### ⚠ BREAKING CHANGES
+
+* **nuxt:** enable nuxt 5 compatibility (#468)
+
+### Features
+
+* **nuxt:** enable nuxt 5 compatibility ([#468](https://github.com/dargmuesli/vio/issues/468)) ([ef268c9](https://github.com/dargmuesli/vio/commit/ef268c97664881df8d3870abdd5a8c3b00778725))
+
 ## [23.3.0](https://github.com/dargmuesli/vio/compare/23.2.6...23.3.0) (2026-12-29)
 
 ### Features

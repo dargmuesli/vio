@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@dargmuesli/csp-presets": "0.4.0",
     "@dargmuesli/nuxt-cookie-control": "10.1.0",
     "@eslint/compat": "2.1.1",
     "@heroicons/vue": "2.2.0",
@@ -37,6 +38,7 @@
     "globals": "17.15.1",
     "jiti": "2.7.0",
     "jose": "6.3.1",
+    "lru-cache": "^11.6.0",
     "nodemailer": "11.2.0",
     "nuxt-gtag": "5.1.0",
     "nuxt-security": "2.7.0",
@@ -56,6 +58,7 @@
     "consola": "3.4.2",
     "defu": "6.1.7",
     "lodash-es": "4.18.1",
+    "nitro": "3.0.261211-rc",
     "nuxt": "4.7.1",
     "nuxtseo-devtools-host": "1.0.4",
     "pinia": "4.1.1",
@@ -92,6 +95,7 @@
   "main": "nuxt.config.ts",
   "name": "@dargmuesli/nuxt-vio",
   "peerDependencies": {
+    "nitro": "^3.0.261211-rc",
     "nuxt": "^4.6.0",
     "vue": "^3.5.21",
     "vue-router": "^4.5.1 || ^5.0.0"
@@ -124,5 +128,5 @@
     "start:static": "node node/server/static.mjs"
   },
   "type": "module",
-  "version": "23.3.0"
+  "version": "24.0.0-beta.13"
 }

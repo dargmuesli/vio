@@ -1,39 +1,29 @@
-import { createTransport, type Transporter } from 'nodemailer'
+import { definePlugin } from 'nitro'
+import { createTransport } from 'nodemailer'
+import { useRuntimeConfig, type RequestEvent } from 'nuxt/server'
 
-export default defineNitroPlugin((nitroApp) => {
-  const runtimeConfig = useRuntimeConfig()
+export default definePlugin((nitroApp) => {
+  const { transport } = useRuntimeConfig().vio.email.nodemailer
 
-  if (!runtimeConfig.vio.email.nodemailer.transport) {
+  if (!Object.keys(transport).length) {
     ;(import.meta.dev ? console.warn : console.error)(
       'The SMTP configuration secret is missing!',
     )
     return
   }
 
-  const transporter = createTransport(
-    runtimeConfig.vio.email.nodemailer.transport,
-  )
+  const transporter = createTransport(transport)
 
   nitroApp.hooks.hook('request', (event) => {
-    event.context.$email = {
+    // the hook types its event as `HTTPEvent`, which lacks `context`, though the event it passes is a full one
+    ;(event as RequestEvent).context.$email = {
       nodemailer: {
         transporter,
       },
     }
   })
 
-  nitroApp.hooks.hookOnce('close', () => {
+  nitroApp.hooks.hook('close', () => {
     transporter.close()
   })
 })
-
-// h3 handlers and `useEvent()` still see h3's context
-declare module 'h3' {
-  interface H3EventContext {
-    $email?: {
-      nodemailer: {
-        transporter: Transporter
-      }
-    }
-  }
-}

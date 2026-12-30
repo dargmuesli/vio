@@ -1,8 +1,17 @@
+import {
+  cloudflare,
+  cloudflareTurnstile,
+  type CspPreset,
+  googleAnalytics,
+  nuxt,
+  nuxtDevtools,
+  nuxtSkewProtection,
+  sentry,
+} from '@dargmuesli/csp-presets'
 import { DEFAULTS } from '@dargmuesli/nuxt-cookie-control/runtime/types.js'
 import { helpers } from '@vuelidate/validators'
-import { defu } from 'defu'
 
-export { IS_IN_FRONTEND_DEVELOPMENT } from '../../node/static'
+export { IS_IN_FRONTEND_DEVELOPMENT } from '../../node/static/index.ts'
 
 export const VIO_SITE_NAME = 'Vio'
 
@@ -12,143 +21,52 @@ export const COOKIE_CONTROL_CONSENT_COOKIE_NAME =
 export const COOKIE_PREFIX = VIO_SITE_NAME.toLocaleLowerCase()
 export const COOKIE_SEPARATOR = '_'
 export const FETCH_RETRY_AMOUNT = 3
-export const VIO_GET_CSP = ({
-  sentry,
-  siteUrl,
+export const VIO_GET_CSP_PRESETS = ({
+  sentry: sentryOptions,
+  siteUrl: siteUrlTyped,
 }: {
-  sentry?: { host: string; projectId: string }
+  sentry?: { host: string; projectId: string; replay: boolean }
   siteUrl: URL
-}) =>
-  defu(
+}): CspPreset[] => {
+  const siteUrl = siteUrlTyped.href
+
+  return [
+    ...(process.env.NODE_ENV === 'production' ? [cloudflare({ siteUrl })] : []),
+    cloudflareTurnstile(),
+    googleAnalytics(),
+    nuxt({ siteUrl }),
+    ...(process.env.NODE_ENV === 'development' ? [nuxtDevtools()] : []),
+    nuxtSkewProtection(),
+    ...(sentryOptions?.host && sentryOptions.projectId
+      ? [
+          sentry({
+            dsn: `https://${sentryOptions.host}/${sentryOptions.projectId}`,
+            replay: sentryOptions.replay,
+          }),
+        ]
+      : []),
     {
-      // Cloudflare
-      ...(process.env.NODE_ENV === 'production'
-        ? {
-            'connect-src': ['https://cloudflareinsights.com'], // analytics
-            'script-src-elem': [
-              'https://static.cloudflareinsights.com', // analytics
-              `${siteUrl}cdn-cgi/`, // https://developers.cloudflare.com/fundamentals/reference/cdn-cgi-endpoint/
-            ],
-          }
-        : {}),
-    },
-    {
-      // Sentry
-      ...(sentry
-        ? {
-            'connect-src': [
-              `https://${sentry.host}/api/${sentry.projectId}/envelope/`,
-            ],
-            'worker-src': ['blob:'],
-          }
-        : {}),
-    },
-    {
-      // Google Analytics 4 (https://developers.google.com/tag-platform/tag-manager/web/csp)
-      'connect-src': [
-        'https://*.analytics.google.com',
-        'https://*.google-analytics.com',
-        'https://*.googletagmanager.com',
-      ],
-      'img-src': [
-        'https://*.google-analytics.com',
-        'https://*.googletagmanager.com',
-      ],
-      'script-src-elem': ['https://*.googletagmanager.com'],
-    },
-    {
-      // Google Service Worker (https://developers.google.com/tag-platform/tag-manager/web/csp)
-      'frame-src': ['https://www.googletagmanager.com'],
-    },
-    {
-      // Cloudflare Turnstile
-      'frame-src': ['https://challenges.cloudflare.com'],
-      'script-src-elem': ['https://challenges.cloudflare.com'],
-    },
-    {
-      // vio
-      'manifest-src': [`${siteUrl}site.webmanifest`],
-      'script-src-elem': [
-        'https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js', // ESLint plugin compat
-      ],
-    },
-    // {
-    //   // nuxt-link-checker
-    //   ...(process.env.NODE_ENV === 'development'
-    //     ? {
-    //         'connect-src': [`${siteUrl}api/__link_checker__/inspect`],
-    //       }
-    //     : {}),
-    // },
-    {
-      // nuxt-og-image
-      ...(process.env.NODE_ENV === 'development'
-        ? {
-            // 'connect-src': [`${siteUrl}_og/`],
-            'frame-ancestors': ["'self'"],
-          }
-        : {}),
-    },
-    // {
-    //   // nuxt-schema-org
-    //   ...(process.env.NODE_ENV === 'development'
-    //     ? {
-    //         'connect-src': [`${siteUrl}__schema-org__/debug.json`],
-    //       }
-    //     : {}),
-    // },
-    // {
-    //   // nuxt-simple-robots
-    //   ...(process.env.NODE_ENV === 'development'
-    //     ? {
-    //         'connect-src': [
-    //           `${siteUrl}__robots__/debug.json`,
-    //           `${siteUrl}__robots__/debug-path.json`,
-    //         ],
-    //       }
-    //     : {}),
-    // },
-    // {
-    //   // nuxt-simple-sitemap
-    //   ...(process.env.NODE_ENV === 'development'
-    //     ? {
-    //         'connect-src': [`${siteUrl}__sitemap__/debug.json`],
-    //       }
-    //     : {}),
-    // },
-    // {
-    //   // nuxt-site-config
-    //   ...(process.env.NODE_ENV === 'development'
-    //     ? {
-    //         'connect-src': [`${siteUrl}__site-config__/debug.json`],
-    //       }
-    //     : {}),
-    // },
-    {
-      // nuxt
-      ...(process.env.NODE_ENV === 'development'
-        ? {
-            'frame-src': [`${siteUrl}__nuxt_devtools__/client/`], // devtools
-          }
-        : {}),
-      'connect-src': [
-        "'self'", // e.g. `/_nuxt/builds/meta/`, `/_payload.json`, `/privacy-policy/_payload.json`
+      'frame-src': [
+        'https://www.googletagmanager.com', // Google's service worker
       ],
       'img-src': [
         "'self'", // e.g. favicon
         'data:', // external link icon
       ],
-      'script-src-elem': [
-        "'nonce-{{nonce}}'",
-        `${siteUrl}_nuxt/`, // bundle
+      'manifest-src': [`${siteUrl}site.webmanifest`],
+      'script-src': [
+        'https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js', // ESLint plugin compat
       ],
       'style-src': [
         "'unsafe-inline'", // TODO: replace with "'nonce-{{nonce}}'" once vue-sonner supports it
         "'self'", // TODO: `${siteUrl}_nuxt/`, // bundle
       ], // TODO: use `style-src-elem` once Playwright WebKit supports it
-      'upgrade-insecure-requests': true,
+      'style-src-attr': [
+        "'unsafe-inline'", // vue-sonner, as the hashes of static sites disable `'unsafe-inline'` in `style-src`
+      ],
     },
-  )
+  ]
+}
 export const GTAG_COOKIE_ID = 'ga'
 export const I18N_VUE_CONFIG = {
   fallbackWarn: false, // covered by linting
@@ -161,6 +79,7 @@ export const POLYFILLS = [
 ]
 export const REGEX_UUID =
   /^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$/
+export const SENTRY_COOKIE_ID = 'sentry'
 export const STATE_KEY_NOW = 'dateTimeNow'
 export const STATE_KEY_FROM_TO = 'dateTimeFromTo'
 export const TESTING_COOKIE_NAME = 'vio_is-testing'
