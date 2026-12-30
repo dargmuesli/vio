@@ -1,3 +1,9 @@
+## [24.0.0-beta.13](https://github.com/dargmuesli/vio/compare/24.0.0-beta.12...24.0.0-beta.13) (2026-12-30)
+
+### Features
+
+* **sentry:** wait for consent where a site asks for it ([#520](https://github.com/dargmuesli/vio/issues/520)) ([0a8b490](https://github.com/dargmuesli/vio/commit/0a8b490fbf633f03182ec23aea5da81f78e57aab))
+
 ## [24.0.0-beta.12](https://github.com/dargmuesli/vio/compare/24.0.0-beta.11...24.0.0-beta.12) (2026-12-29)
 
 ### Bug Fixes
