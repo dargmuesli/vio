@@ -31,8 +31,11 @@ const createDefaultPage = (page: Page) => {
 export const vioTest = test.extend<{
   defaultPage: ReturnType<typeof createDefaultPage>
   _autoSnapshotSuffix: unknown
+  /** The ids of all configured cookies, which the consent module expects in this order once a choice was made. */
+  consentCookieIds: string[]
 }>({
-  defaultPage: async ({ page, context }, use) => {
+  consentCookieIds: [['c', 't', 'ga'], { option: true }],
+  defaultPage: async ({ consentCookieIds, context, page }, use) => {
     await context.addCookies([
       {
         domain: 'app.localhost',
@@ -50,7 +53,7 @@ export const vioTest = test.extend<{
         domain: 'app.localhost',
         name: 'ncc_c',
         path: '/',
-        value: 'ctga',
+        value: consentCookieIds.join(''),
       },
     ])
 
